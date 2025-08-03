@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "./NavBar.css";
-import { FaWhatsapp, FaLinkedin, FaFacebook, FaTimes } from "react-icons/fa";
+import { FaWhatsapp, FaLinkedin, FaFacebook, FaTimes, FaFilePdf } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { HiMenuAlt3 } from "react-icons/hi";
+import cvFile from "./cv.pdf"; // Make sure cv.pdf is in the same folder
 
 const Navbar = () => {
   const [showContact, setShowContact] = useState(false);
@@ -31,6 +32,16 @@ const Navbar = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const downloadCV = () => {
+    // Create a temporary anchor tag
+    const link = document.createElement('a');
+    link.href = cvFile;
+    link.download = 'Sachith_Nimsara_CV.pdf'; // Custom filename for download
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
@@ -84,6 +95,15 @@ const Navbar = () => {
               <FaFacebook className="contact-icon" />
               <span>Sachith Nimsara</span>
             </a>
+            
+            {/* CV Download Section */}
+            <div className="cv-download-section">
+              <button onClick={downloadCV} className="cv-download-button">
+                <FaFilePdf className="contact-icon" />
+                <span>Download My CV</span>
+              </button>
+              <p className="cv-note">PDF Format | Updated August 2025</p>
+            </div>
           </div>
         </div>
       )}

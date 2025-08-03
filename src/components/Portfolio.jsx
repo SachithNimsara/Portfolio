@@ -142,7 +142,7 @@ const WhatIDo = () => {
       <Box textAlign="center" mb={4}>
         <h2>What I Do</h2>
         <Box maxWidth="800px" mx="auto" px={2}>
-          <p>
+          <p textAlign="center" >
             I am a skilled and passionate web designer with experience in creating visually appealing
             and user-friendly websites. I have a strong understanding of design and a keen eye for
             detail. I am proficient in HTML, CSS, ReactJs, SpringBoot, MySQL, PHP, Firebase, C ,python and JavaScript 
@@ -158,7 +158,7 @@ const WhatIDo = () => {
         <ServiceCard
           emoji="🌐 ⚛️ 🐘 🌿"
           title="Website Design"
-          description="Building responsive, modern websites with clean code and optimized performance. react, HTML, CSS, springboot, MySQL, PHP, Firebase, C ,python and JavaScript."
+          description="Building responsive, modern websites with clean code and optimized performance. React, HTML, CSS, springboot, MySQL, PHP, Firebase, C ,python and JavaScript."
         />
       </div>
     </section>
@@ -210,7 +210,7 @@ const PortfolioProjectsPage = () => {
 
   return (
     <section id="portfolio" className="portfolio-projects">
-      <Box className="portfolio-page bg-black text-white py-10" textAlign="center">
+      <Box className="portfolio-page bg-black text-white py-10" >
         <Typography variant="h2" gutterBottom>
           My Portfolio
         </Typography>
